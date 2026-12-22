@@ -28,11 +28,13 @@ jobs:
         shard: ${{ fromJSON(inputs.mode == 'stills' && '[0,1,2,3,4,5,6,7,8,9]' || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]') }}
     steps:
       - uses: actions/checkout@v4
+      - name: Buka ZIP bila diunggah sebagai file ZIP
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          test -f scene.py || { echo "scene.py tidak ada di halaman utama repo"; ls; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: scene.py
       - name: Pasang pustaka sistem
         run: |
           sudo apt-get update
@@ -51,6 +53,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Buka ZIP bila diunggah sebagai file ZIP
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          test -f scene.py || { echo "scene.py tidak ada di halaman utama repo"; ls; exit 1; }
       - uses: actions/download-artifact@v4
         with:
           pattern: frame-*
