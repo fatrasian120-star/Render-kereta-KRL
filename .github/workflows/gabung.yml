@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Buka ZIP bila diunggah sebagai file ZIP
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          test -f scene.py || { echo "scene.py tidak ada di halaman utama repo"; ls; exit 1; }
       - uses: actions/download-artifact@v4
         with:
           pattern: frame-*
